@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#0b0d11">
 <title>Redline — 3D Driving Game</title>
-<meta name="description" content="Play Redline in your browser. Choose a supercar, drive three highways from the coast to the redwoods, and set the traffic and time of day.">
+<meta name="description" content="Play Redline in your browser. Drive four supercars or ride the Ninja H2R. Escape a police chase across three highways, set the traffic and switch from day to night.">
 <meta property="og:title" content="Redline — 3D Driving Game">
-<meta property="og:description" content="Play Redline in your browser. Choose a supercar, drive three highways from the coast to the redwoods, and set the traffic and time of day.">
+<meta property="og:description" content="Play Redline in your browser. Drive four supercars or ride the Ninja H2R. Escape a police chase across three highways, set the traffic and switch from day to night.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://menk3127.github.io/redline/">
 <link rel="canonical" href="https://menk3127.github.io/redline/">
 <meta property="og:image" content="https://menk3127.github.io/redline/drive.jpg">
 <meta property="og:image:alt" content="A yellow Lamborghini driving past a lighthouse on Ocean Cliffs at night">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="script" href="./redline.5d5ed6f64590.js" fetchpriority="high">
+<link rel="preload" as="script" href="./redline.0c2dda806845.js" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="./assets/barlow.519c86aa5de5.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./assets/barlowcondensed.c673755be88c.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./assets/inter.809408328203.woff2" crossorigin>
@@ -437,6 +437,76 @@ kbd{font:650 .99em/1 Inter,Arial,sans-serif;min-width:2em;height:2.02em;padding:
  .routeCopy b{font-size:20px}.routeCopy span{font-size:10px}
  .rows.mapTime{margin-top:6px}.rows.mapTime>div{padding-top:8px;gap:7px}
 }
+
+/* The pursuit camera is composed into the main frame. Its responsive border
+   defines the same viewport on a phone, tablet or desktop. */
+#chooseMode.pursuit>svg:first-child{color:#ff684c}
+#chooseMode.pursuit b{color:#fff}
+#escapeInfo{display:grid;gap:5px;min-width:clamp(170px,14.5vw,261px);padding:12px 16px;border-radius:10px;margin-top:-5px;background:linear-gradient(111deg,#0a0d16cc,#0e16246b);border:1px solid #ffffff26}
+.heatLevel,.escapeLine,.riskLine,.chaseResult{display:flex;align-items:center}
+.heatLevel,.riskLine{text-transform:uppercase;letter-spacing:.125em;font-size:clamp(10px,.78vw,15px);line-height:1.05;font-weight:780;gap:.72em}
+.heatLevel svg{color:#ff6b61;width:1.55em;height:1.55em;stroke-width:2.2}
+#heat{display:flex;margin-left:auto;gap:3px;padding-left:7px;transform:skew(-16deg)}
+#heat i{width:.61em;height:1em;background:#ffffff4d}
+#heat i:first-child,#heat[data-level='2'] i:nth-child(2),#heat[data-level='3'] i{background:#ff554c;box-shadow:0 0 8px #ff362980}
+.escapeLine{gap:.65em}
+.escapeLine b{text-transform:uppercase;font:italic 800 clamp(28px,2.45vw,54px)/1.08 Road,Arial;white-space:nowrap}
+.escapeLine span{opacity:.9;font-size:clamp(11px,.85vw,16px);padding-top:.56em}
+#escapeInfo .tripBar{margin:3px 0 0;background:#ffffff30;height:3px}
+#escapeProgress{background:#58b8ff}
+#pursuitMirror{--mw:min(31.5vw,48vh,580px);position:absolute;left:50%;top:-8px;transform:translateX(-50%);width:calc(var(--mw) + 10px);border:1px solid #ffffff35;border-radius:13px;overflow:visible;padding:4px 4px 0;box-shadow:0 3px 16px #04061646;transition:border-color .2s}
+#rearGlass{box-sizing:content-box;width:var(--mw);aspect-ratio:4/1;border-radius:8px;box-shadow:0 0 0 4px #10121a,inset 0 0 12px 2px #01040b75;position:relative}
+#rearGlass:after,#rearGlass:before{position:absolute;content:'';width:12%;height:3px;top:-3px;left:7%;background:#ff4347;border-radius:3px;box-shadow:0 0 9px #fa2729c7}
+#rearGlass:after{left:auto;right:7%;background:#449cff;box-shadow:0 0 9px #4e9fffc7}
+.riskLine{background:#10121af5;margin:2px -4px 0;height:clamp(26px,3.14vh,40px);padding:0 4.2%;border-radius:0 0 12px 12px;letter-spacing:.09em;font-size:clamp(9px,.703vw,13px)}
+#arrestTrack{flex:1;border-radius:3px;height:5px;background:#fff3;overflow:hidden}
+#arrestProgress{display:block;background:#ff5146;height:100%;box-shadow:0 0 9px #fa2729c7}
+#unitGap{text-align:right;min-width:9.3em;white-space:nowrap}
+#pursuitMirror.danger{border-color:#ff4646}
+#pursuitMirror.danger #arrestTitle{color:#ff8372}
+#warning{position:absolute;white-space:nowrap;left:50%;transform:translate(-50%,10px);font-size:clamp(11px,.878vw,17px);font-weight:740;text-align:center;letter-spacing:.014em;background:#0c121be0;color:#fff;padding:.62em 1em;border-radius:6px;border:1px solid #ffffff26;box-shadow:0 5px 12px #1113}
+#warning:empty{display:none}
+.danger #warning{background:#be171bee;border-color:#ff7a5a}
+.clear #warning{background:#0b573cee;border-color:#59f6b4}
+.chaseResult{justify-content:flex-start;font-size:15px;gap:14px;line-height:1.5;background:#131c29;padding:17px 18px;margin:20px 0;border:1px solid #65cffe33;border-radius:9px}
+.chaseResult svg{width:25px;height:25px;color:#67d9ac}
+.chaseResult.caught{background:#2d191d;border-color:#ff82752e}
+.chaseResult.caught svg{color:#ff6351}
+.chase #bestToast{bottom:26%}
+@media(max-width:1000px),(max-height:600px){
+ #escapeInfo{gap:2px;min-width:135px;padding:8px 10px}
+ .heatLevel{font-size:9px;letter-spacing:.055em}
+ .escapeLine b{font-size:24px}.escapeLine span{font-size:10px}
+ .riskLine{font-size:8px;height:20px;gap:6px}
+ #pursuitMirror{--mw:min(30vw,47vh);top:-4px}
+ #warning{font-size:10px;transform:translate(-50%,6px);padding:.47em .81em}
+ #heat i{width:5px;height:9px}
+ #hud.chase #steerHint{top:auto;bottom:2vh}
+}
+@media(max-width:665px),(max-aspect-ratio:999/1000){
+ #pursuitMirror{--mw:min(63vw,37vh,345px);top:clamp(60px,8.42vh,84px)}
+ #escapeInfo{min-width:0;gap:3px}
+ .heatLevel{font-size:9px}.escapeLine b{font-size:21px}
+ #warning{font-size:11px}
+}
+@media(max-height:480px) and (min-aspect-ratio:1/1){
+ #pursuitMirror{--mw:min(29vw,43vh);top:-4px}
+ .riskLine{letter-spacing:.05em}
+ .hudTop .icon{--w:31px}
+ .heatLevel{font-size:8.5px}
+ #unitGap{min-width:auto}
+ #escapeInfo{min-width:0}
+ #escapeInfo .tripBar{margin-top:2px}
+ .escapeLine b{font-size:20px}
+ .chaseResult{margin:10px 0;padding:10px 12px;font-size:13px}
+}
+@media(max-width:360px){
+ .hudTop .icon{--w:29px}.hudTop .tools{gap:4px}
+ #escapeInfo{padding:6px 8px}.heatLevel{font-size:8px}
+}
+@media(min-aspect-ratio:127/100) and (min-width:990px){
+ #hud.inCab.chase #bestToast{bottom:39%}
+}
 </style>
 
 </head>
@@ -455,7 +525,8 @@ kbd{font:650 .99em/1 Inter,Arial,sans-serif;min-width:2em;height:2.02em;padding:
  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
  <symbol id="go" viewBox="0 0 34 24"><path d="M3 2h6l7 10-7 10H3l7-10zm12 0h6l7 10-7 10h-6l7-10Z" fill="currentColor" stroke="none"/></symbol>
  <symbol id="enter" viewBox="0 0 24 24"><path d="M20 5v10H4m6-6-6 6 6 6"/></symbol>
- <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4c4-2 9 2.5 15 0v10c-5 2.5-10-2-15 0"/><path fill="currentColor" stroke="none" d="M5 4h5v5H5zm5 5 5 .6v5L10 14zm5-4 5-1v5l-5 .6z"/></symbol>
+ <symbol id="siren" viewBox="0 0 24 24"><path d="M4 18h16v3H4zM6.2 18l1.1-8.2a4.9 4.9 0 0 1 9.4 0l1.1 8.2M12 4V1m7 5 2.4-2.4M5 6 2.6 3.6M10 14l.6-3.2"/></symbol>
+ <symbol id="flag"  viewBox="0 0 24 24"><path d="M5 21V4c4-2 9 2.5 15 0v10c-5 2.5-10-2-15 0"/><path fill="currentColor" stroke="none" d="M5 4h5v5H5zm5 5 5 .6v5L10 14zm5-4 5-1v5l-5 .6z"/></symbol>
  <symbol id="traffic" viewBox="0 0 24 24"><path d="M3 13v6h2v-2h14v2h2v-6l-1.5-2L17 5.5H7L4.5 11zM5 11h14m-16-1H2m19 0h1M6 14h2m8 0h2"/></symbol>
  <symbol id="sunset" viewBox="0 0 24 24"><path d="M3 16h18M6 20h12M7 16a5 5 0 1 1 10 0M12 3v3M4 7l2 2m14-2-2 2M2 12h1.8M22 12h-1.8"/></symbol>
  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M2 12h2m16 0h2M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></symbol>
@@ -478,7 +549,7 @@ kbd{font:650 .99em/1 Inter,Arial,sans-serif;min-width:2em;height:2.02em;padding:
  <button class="secondary" id="retry" hidden>Try again</button>
 </div>
 <main id="garageUI" class="layer" hidden>
- <div id="orbitArea" title="Drag to rotate the car" aria-label="Drag to rotate the car" role="img"></div>
+ <div id="orbitArea" title="Drag to rotate the vehicle" aria-label="Drag to rotate the vehicle" role="img"></div>
  <header class="garageHead">
   <div class="brand"><svg viewBox="0 0 61 35"><use href="#logo"/></svg><b>REDLINE</b><i></i><button id="chooseMap" aria-haspopup="dialog" title="Choose map (B)"><svg><use href="#mapicon"/></svg><span class="mapCaption">Map</span><span id="mapName">Pacific Coast</span><svg><use href="#down"/></svg></button></div>
   <div class="tools">
@@ -488,11 +559,11 @@ kbd{font:650 .99em/1 Inter,Arial,sans-serif;min-width:2em;height:2.02em;padding:
    <button class="icon full" data-action="full" title="Full screen (F)" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
   </div>
  </header>
- <section id="garageInfo" aria-label="Car selection">
+ <section id="garageInfo" aria-label="Vehicle selection">
   <div class="switch">
-   <button class="icon carArrow" id="prev" aria-label="Previous car" title="Previous car (Left)"><svg><use href="#left"/></svg></button>
-   <span class="count"><b id="carNum">01</b><i>/</i>04</span>
-   <button class="icon carArrow" id="next" aria-label="Next car" title="Next car (Right)"><svg><use href="#right"/></svg></button>
+   <button class="icon carArrow" id="prev" aria-label="Previous vehicle" title="Previous vehicle (Left)"><svg><use href="#left"/></svg></button>
+   <span class="count"><b id="carNum">01</b><i>/</i>05</span>
+   <button class="icon carArrow" id="next" aria-label="Next vehicle" title="Next vehicle (Right)"><svg><use href="#right"/></svg></button>
   </div>
   <button id="rev" title="Rev engine (R)" aria-label="Rev engine" aria-pressed="false">
    <span class="sampleWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
@@ -519,6 +590,16 @@ kbd{font:650 .99em/1 Inter,Arial,sans-serif;min-width:2em;height:2.02em;padding:
 <div id="hud" class="layer" hidden>
  <div class="hudTop">
   <div id="points"><small>Score</small><div><b id="score">0</b><strong id="multi">×1.0</strong></div><i><em id="chain"></em></i></div>
+  <div id="escapeInfo" hidden>
+   <div class="heatLevel"><svg><use href="#siren"/></svg><span>Police Chase</span><div id="heat" data-level="1"><i></i><i></i><i></i></div></div>
+   <div class="escapeLine"><b id="escapeLeft">3.00 mi</b><span>to escape</span></div>
+   <div class="tripBar"><i id="escapeProgress"></i></div>
+  </div>
+  <div id="pursuitMirror" hidden>
+   <div id="rearGlass" role="img" aria-label="Live rearview mirror"></div>
+   <div class="riskLine"><span id="arrestTitle">Arrest</span><div id="arrestTrack"><i id="arrestProgress"></i></div><span id="unitGap"></span></div>
+   <div id="warning" role="status"></div>
+  </div>
   <div id="race"><small id="raceTitle">Time trial</small><strong id="time">0:00.00</strong><div class="tripBar"><i id="trialProgress"></i></div><span id="remaining"></span></div>
   <div class="tools">
    <button class="icon" id="roadLight" data-action="light" title="Time of day (L)" aria-label="Change time of day"><svg><use href="#sunset"/></svg></button>
@@ -548,5 +629,5 @@ kbd{font:650 .99em/1 Inter,Arial,sans-serif;min-width:2em;height:2.02em;padding:
  <div id="pop" role="dialog" aria-modal="true" aria-labelledby="popTitle"></div>
 </section>
 <div id="takeoff" hidden><i></i></div>
-<script defer src="./redline.5d5ed6f64590.js"></script>
+<script defer src="./redline.0c2dda806845.js"></script>
 </body></html>
