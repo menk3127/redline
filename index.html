@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#0b0d11">
 <title>Redline — 3D Driving Game</title>
-<meta name="description" content="Play Redline in your browser. Drive four supercars or ride the Ninja H2R. Escape a police chase across three highways, set the traffic and switch from day to night.">
+<meta name="description" content="Race seven rivals at Sierra GP in four supercars or on the Ninja H2R. Pick a difficulty, chase your best time or outrun the police on three scenic highways.">
 <meta property="og:title" content="Redline — 3D Driving Game">
-<meta property="og:description" content="Play Redline in your browser. Drive four supercars or ride the Ninja H2R. Escape a police chase across three highways, set the traffic and switch from day to night.">
+<meta property="og:description" content="Race seven rivals at Sierra GP in four supercars or on the Ninja H2R. Pick a difficulty, chase your best time or outrun the police on three scenic highways.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://menk3127.github.io/redline/">
 <link rel="canonical" href="https://menk3127.github.io/redline/">
 <meta property="og:image" content="https://menk3127.github.io/redline/drive.jpg">
-<meta property="og:image:alt" content="A yellow Lamborghini driving past a lighthouse on Ocean Cliffs at night">
+<meta property="og:image:alt" content="A blue Porsche 911 GT3 RS racing the field at Sierra GP">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="script" href="./redline.0c2dda806845.js" fetchpriority="high">
+<link rel="preload" as="script" href="./redline.3a7e27e4a277.js" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="./assets/barlow.519c86aa5de5.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./assets/barlowcondensed.c673755be88c.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./assets/inter.809408328203.woff2" crossorigin>
@@ -507,11 +507,230 @@ kbd{font:650 .99em/1 Inter,Arial,sans-serif;min-width:2em;height:2.02em;padding:
 @media(min-aspect-ratio:127/100) and (min-width:990px){
  #hud.inCab.chase #bestToast{bottom:39%}
 }
+
+/* Sierra GP */
+#goCircuit{margin:0 auto 0 .77vw;gap:.7em;height:clamp(38px,3.24vw,58px);background:#14171d9c;border:1px solid var(--line);padding:0 1.15em;border-radius:50px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:640 clamp(12px,.97vw,17px) Inter}
+#goCircuit:hover{border-color:#ff8f72;background:#2a1b1ba6}
+#goCircuit svg,.traitHeading svg{width:1.45em;height:1.45em;color:#ff704e}
+#garageUI.circuit #chooseMode>svg:first-child,#garageUI.circuit #chooseMap>svg:first-child{color:#ff7953}
+.circuit .switch{margin-bottom:clamp(15px,2.65vh,34px)}
+.circuit #swatches{margin-top:clamp(17px,3.42vh,46px)}
+.circuit .specs{margin-top:clamp(8px,1.4vh,19px)}
+#traits{margin-top:clamp(10px,2.47vh,33px);font-size:clamp(11px,.865vw,16px);max-width:min(35vw,556px)}
+.traitHeading{display:flex;align-items:center;gap:.5em;color:#eeeef0}
+.traitHeading strong{white-space:nowrap;color:#ff8763;font-weight:700;font-size:1.07em}
+#gpTip{line-height:1.35;border-left:1px solid #ffffff4d;padding-left:1.04em;margin-left:.5em;text-wrap:balance}
+#ratings{margin-top:1.37em;display:grid;grid-template-columns:1fr 1fr;width:100%;gap:.706em 2em}
+#ratings>div{display:flex;align-items:center;justify-content:space-between;gap:.621em}
+#ratings label{font-size:.95em;white-space:nowrap;font-weight:630;color:#d0d3d8}
+#ratings [role=meter]{background:#ffffff30;width:53%;height:5px;transform:skew(-13deg);mask:repeating-linear-gradient(90deg,black 0,black calc(10% - 1.5px),transparent calc(10% - 1.5px),transparent 10%)}
+#ratings i{display:block;height:100%;background:#ff693e}
+#pop.gpSetup,#pop.gpResult{width:min(505px,94vw);padding:clamp(21px,2.44vw,38px)}
+#pop.gpSetup h2,#pop.gpResult h2{margin-bottom:16px}
+.gpOverview{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;background:linear-gradient(136deg,#0b0e15,#181e26);border-radius:9px;border:1px solid #ffffff19}
+#layoutGP{display:block;width:100%}
+.gpOverview>div{padding-left:17%;display:flex;flex-direction:column;justify-content:space-between;height:80%;border-left:1px solid #ffffff17;font-size:14px}
+.gpOverview small,.resultSummary small{font-size:9px;margin-bottom:3px}
+.gpRide{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+.gpRide .icon{--w:33px;flex-shrink:0}
+.gpRide svg{width:17px;height:17px}
+.gpRide div{text-align:center}.gpRide b{font-weight:680;font-size:15px}
+#gpSkill{display:block;margin-top:4px;color:#ff916c;font-size:12px;font-weight:625}
+#pop .gpChoices{margin:14px 0 9px}
+#pop .gpChoices>div{padding:9px 0}
+#pop .gpChoices .desc{padding:0 0 9px;line-height:1.25}
+.gpChoices .segments button[aria-pressed=true]{background:#f2542e;color:white}
+.resultSummary{display:flex;border-top:1px solid #ffffff20;padding:15px 0;gap:2em;justify-content:space-between}
+.resultSummary b{font:italic 700 clamp(28px,2.53vw,43px)/1.06 Dial;font-variant-numeric:tabular-nums}
+.resultSummary>div:first-child b{color:#ff704b}
+.classification{margin:2px 0 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.resultRow{display:grid;grid-template-columns:10% 32% 31% 27%;align-items:center;min-height:32px;padding:0 .51em;border-top:1px solid #ffffff13;color:#c0c6d2}
+.resultRow>:last-child{text-align:right}
+.resultRow>span:nth-child(2){color:#fff;display:flex;align-items:center;gap:8px;font-weight:650}
+.resultRow>span i{display:inline-block;height:14px;width:3px;transform:skew(-8deg)}
+.resultRow.tableHead,.resultRow.tableHead>span{font-weight:640;text-transform:uppercase;font-size:10px;letter-spacing:.12em;color:#b4b8c1}
+.resultRow.tableHead{padding:0 .69em}
+.resultRow.you{background:#ff56272b;color:#fff;border-left:2px solid var(--orange)}
+#pop p.gpFoot{font-size:12px;margin:13px 0}
+#gpClock{position:relative;font-variant-numeric:tabular-nums;background:linear-gradient(105deg,#080d16d6,#080e17a1);border-left:3px solid var(--orange);padding:.93em 1.09em .79em;min-width:15.55em;font-size:clamp(11px,.965vw,17px);border-radius:1px 7px 7px 1px;box-shadow:0 5px 24px #10121c20}
+#gpTop{display:flex;align-items:center;justify-content:space-between;padding-right:.66em;padding-bottom:.45em}
+#gpTop>div+div{border-left:1px solid #ffffff42;padding-left:1.5em}
+#gpTop b{font:italic 730 3.06em/.86 Dial;letter-spacing:-.017em}
+#gpTop i{color:#d7d9df;margin-left:.42em;font:italic 750 1.29em Road}
+#gpTop small{color:#f0f3f8;font-size:.77em;letter-spacing:.169em;margin-bottom:.48em}
+#gpSectors{display:flex;gap:3px;margin:.3em 0 .61em}
+#gpSectors i{flex:1;height:3px;background:#ffffff4f;transform:skew(-18deg)}
+#gpSectors[data-current="1"] i:first-child{background:#ff6138}
+#gpSectors[data-current="2"] i:nth-child(2){background:#ffca5b}
+#gpSectors[data-current="3"] i:nth-child(3){background:#6edbce}
+.gpTimes,.gpTimes+div{font-weight:560;letter-spacing:.012em}
+.gpTimes{display:flex;line-height:1.46;justify-content:space-between;align-items:center}
+.gpTimes span{font-size:.846em;color:#b1b8c7}
+#gpPB{color:#c9f0e0}
+#gpStandings{margin:.55em -1.09em -.76em;border-radius:0 0 7px 0;overflow:hidden}
+#gpStandings div{display:grid;grid-template-columns:1.46em .28em 1fr auto;align-items:center;gap:.55em;padding:.476em 1.05em .476em .93em;font-size:.906em;border-top:1px solid #ffffff17}
+#gpStandings .mine{background:var(--orange);text-shadow:none}
+#gpStandings .mine b{background:#ffffffe0!important}
+#gpStandings b{height:1.12em;transform:skew(-10deg)}
+#gpStandings i{font:italic 720 1.22em/1 Road;text-align:center}
+#gpStandings em{font-size:.912em;font-weight:620;color:#e9edf3;font-style:normal}
+#gpStandings .mine em{color:#fff}
+#gpStandings span{font-weight:675}
+#gpSignal,#gpCue,#gpSplit{position:absolute;left:50%;top:max(var(--hudY),env(safe-area-inset-top));transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;flex-direction:column;gap:7px}
+#gpCountdown{display:flex;gap:clamp(6px,.7vw,14px);padding:clamp(8px,.71vw,13px) clamp(11px,1vw,17px);border:1px solid #ffffff40;border-radius:10px;background:#0a0d13ec;box-shadow:0 3px 14px #1212145c}
+#gpCountdown i{display:block;width:clamp(23px,2.7vw,52px);aspect-ratio:1;border-radius:50%;border:1px solid #3a393b;background:#210f12;box-shadow:inset 0px 4px 6px #0009}
+#gpCountdown .on{background:radial-gradient(#ff5e46,#ff2916 65%,#b20802);box-shadow:0 0 14px #ff1903ce,inset 0 1px 2px #ffb4a1;border-color:#f77e53}
+#gpLaunch{color:white;font-size:clamp(12px,1vw,19px);padding:.38em .82em;background:#050811a8;border-radius:3px;font-weight:680}
+#gpSignal[data-phase="go"] #gpCountdown{display:none}
+#gpSignal[data-phase="go"] #gpLaunch{font:italic 800 clamp(31px,4.5vw,74px)/1 Road;transform:skew(-6deg);background:#44ffbd;color:#041b18;padding:.12em .63em;text-shadow:none}
+#gpCue,#gpSplit{flex-direction:row;background:#090c14d6;color:#fff;padding:.67em .92em;gap:.67em;font:italic 780 clamp(17px,1.46vw,26px)/1 Road;border-radius:5px;box-shadow:0 4px 26px #17141938}
+#gpCue svg{height:1.24em;width:1.24em;color:#62e3bb;stroke-width:3.72}
+#gpCue.left svg{transform:scaleX(-1)}
+#gpCue[data-action="brake"]{background:#d51f09eb}
+#gpCue[data-action="lift"]{background:#ffc653;color:#170d04;text-shadow:none}
+#gpCue:not([data-action="turn"]) svg{color:inherit}
+#gpTarget,#gpDelta{font:700 .83em Inter;border-left:1px solid #ffffff6b;padding-left:.83em}
+#gpTarget:empty,#gpDelta:empty{display:none}
+#gpDelta{color:#ff9479}#gpDelta.gain{color:#7cfac8}
+#gpAction{text-transform:uppercase}
+#hud.onGrid #radar{aspect-ratio:444 / 330;width:clamp(136px,14.15vw,269px);filter:drop-shadow(0 1px 4px #0009)}
+#hud.onGrid #radarWrap{gap:.36em}
+#hud.onGrid #roadInfo{background:#080b12a6;padding:.45em .72em;border-radius:3px}
+#hud.onGrid #leftWarn,#hud.onGrid #rightWarn{top:52%}
+#hud.onGrid #steerHint{bottom:3.36vh;top:auto}
+@media (min-aspect-ratio:1/1) and (max-height:694px){
+ #traits{margin-top:13px;font-size:10px;max-width:35vw}
+ .circuit .switch{margin-bottom:14px}.circuit #swatches{margin-top:15px}
+ #ratings{margin-top:10px;gap:6px 10px}
+}
+@media (min-aspect-ratio:1/1) and (max-height:565px){
+ #ratings,#gpTip{display:none}
+ #traits{margin-top:6px}
+ #goCircuit{height:31px;font-size:11px}
+ .circuit .switch{margin-bottom:10px}.circuit #swatches{margin-top:11px}
+}
+@media (max-width:920px) and (min-aspect-ratio:1/1){
+ #goCircuit span{display:none}
+ #goCircuit{padding:0 .82em}
+ #gpTip{display:none}#traits{max-width:39vw}
+ #ratings{font-size:10px;column-gap:9px}
+}
+@media (max-width:700px) and (min-aspect-ratio:1/1){
+ #goCircuit{padding:0 8px}
+ #ratings{display:none}
+}
+@media (max-aspect-ratio:999/1000){
+ #goCircuit{font-size:12px}
+ #traits{margin-top:.8vh;max-width:100%}
+ #ratings,.circuit #garageInfo .specs,#gpTip{display:none}
+ #traits .traitHeading{font-size:clamp(10px,2.97vw,14px)}
+ .circuit #swatches{margin-top:2vh}
+ .circuit #garageInfo{bottom:calc(var(--bot) + 21.25vh)}
+}
+@media (max-width:714px) and (max-aspect-ratio:999/1000){
+ #goCircuit{position:absolute;right:0;top:calc(100% + 10px);height:34px;margin:0;gap:6px;padding:0 .9em}
+}
+@media(max-width:370px) and (max-aspect-ratio:999/1000){
+ #chooseMap .mapCaption{display:none}
+}
+@media(max-height:650px),(max-width:780px){
+ #gpClock{font-size:10px;min-width:14.7em}
+ #gpCountdown i{width:21px}
+ #gpCue,#gpSplit{font-size:15px}
+ #hud.onGrid #radar{width:119px}
+ #hud.onGrid #roadInfo{font-size:10px}
+}
+@media(max-height:535px) and (min-aspect-ratio:1/1){
+ #gpClock{font-size:9px;min-width:13.8em;padding:.7em .9em}
+ #gpStandings,.gpTimes:nth-child(4){display:none}
+ #hud.onGrid #radar{width:88px}
+ #gpCue,#gpSplit{font-size:13px}
+ #gpSignal{gap:4px}#gpCountdown{padding:5px 7px}
+ #gpCountdown i{width:16px}#gpLaunch{font-size:10px}
+ #hud.onGrid #steerHint{display:none}
+ #hud.onGrid #radarWrap{bottom:4vh}
+}
+@media(pointer:coarse){
+ #hud.onGrid #radar:not([hidden]){display:block}
+}
+@media(pointer:coarse) and (max-height:660px) and (min-aspect-ratio:1/1){
+ #hud.onGrid #radarWrap{bottom:calc(max(env(safe-area-inset-bottom),4vh) + clamp(83px,11.5vw,134px))}
+ #hud.onGrid #roadInfo{display:none}
+ #hud.onGrid #radar{width:86px}
+ #gpStandings{display:none}
+}
+@media (max-height:376px){
+ #hud.onGrid #radar{width:66px}
+}
+@media(max-aspect-ratio:999/1000) and (max-width:700px){
+ #gpClock{font-size:10px;min-width:13.94em;padding:.77em .91em}
+ #gpStandings{margin-left:-.9em;margin-right:-.92em}
+ #gpTop{padding-right:1px}#gpTop>div+div{padding-left:1.2em}
+ #gpSignal,#gpCue,#gpSplit{top:calc(var(--hudY) + 55px);right:var(--hudX);left:auto;transform:none}
+ #gpCountdown{padding:6px 8px}#gpCountdown i{width:clamp(13px,5vw,26px)}
+ #gpCue,#gpSplit{font-size:13px;gap:.4em}
+ #gpLaunch{font-size:10px}#gpSplit{flex-direction:column}#gpDelta{border:none;padding-left:0}
+ #hud.onGrid #radar{width:110px}
+ #gpTarget{padding-left:.5em}
+ .gpOverview>div{font-size:13px}
+ .gpRide b{font-size:13px}
+ #pop .gpChoices .segments{font-size:11px}
+ #pop .gpChoices>div{flex-wrap:wrap;font-size:12px}
+ .gpChoices .segments button{padding:7px}
+ .resultRow{font-size:11px}
+}
+@media (max-height:820px) and (min-width:710px){
+ #pop.gpSetup{width:min(785px,95vw);display:grid;grid-template-columns:43% 1fr;gap:7px 24px;padding:20px 28px}
+ #pop.gpSetup h2{font-size:37px;margin:0 0 4px}
+ #pop.gpSetup .eyebrow,#pop.gpSetup h2{grid-column:1}
+ #pop.gpSetup .gpChoices{grid-column:2;grid-row:1/4;margin:17px 0 0;align-self:center}
+ #pop.gpSetup .gpChoices>div{padding:6px 0}
+ #pop.gpSetup .gpChoices .segments{font-size:10px}
+ #pop.gpSetup .gpChoices button{padding:6px 8px}
+ #pop.gpSetup .gpChoices .desc{font-size:11px}
+ #pop.gpSetup .gpRide{grid-row:4;grid-column:1;margin:0}
+ #pop.gpSetup .gpRide b{font-size:12px}
+ #pop.gpSetup .gpOverview{grid-row:3;grid-column:1;align-self:stretch}
+ #pop.gpSetup .primary{grid-row:4;grid-column:2;height:43px}
+ #pop.gpSetup .close{top:10px;right:13px;--w:28px}
+ .gpOverview>div{font-size:12px}
+}
+#gpRideTip{display:block;max-width:273px;line-height:1.26;color:#c9cdd4;font-size:12px;margin:4px auto 0;text-wrap:balance}
+@media(max-height:455px){#gpRideTip{display:none}}
+@media(min-height:550px) and (max-height:820px) and (min-width:710px){
+ #pop.gpSetup{padding:30px;gap:12px 26px}
+ #pop.gpSetup h2{font-size:42px}
+ #pop.gpSetup .gpChoices>div{padding:10px 0}
+ #pop.gpSetup .gpChoices .segments{font-size:12px}
+ #pop.gpSetup .gpChoices button{padding:9px}
+ #pop.gpSetup .gpRide b{font-size:14px}
+ #pop.gpSetup .gpChoices .desc{font-size:12px}
+ #pop.gpSetup .primary{height:50px;align-self:center}
+}
+@media(max-height:715px) and (min-width:650px){
+ #pop.gpResult{width:min(835px,96vw);padding:22px;display:grid;grid-template-columns:42% 1fr;gap:4px 24px;align-items:center}
+ #pop.gpResult>:not(.close,.classification){grid-column:1}
+ #pop.gpResult .classification{grid-row:1/7;grid-column:2;margin:10px 0 0}
+ #pop.gpResult .close{top:7px;right:9px;--w:26px}
+ #pop.gpResult .tableHead{padding-top:4px}
+ #pop.gpResult .resultRow{min-height:28px;font-size:12px}
+ #pop.gpResult .resultSummary{padding:10px 0}
+ #pop.gpResult .gpFoot{margin:0 0 8px;line-height:1.5}
+ #pop.gpResult h2{font-size:39px;margin:0 0 8px}
+ #pop.gpResult .rowBtns{margin-top:3px}
+}
+@media(max-height:375px) and (min-width:650px){
+ #pop.gpResult{padding:14px 18px}
+ #pop.gpResult .resultRow{min-height:25px;font-size:11px}
+ #pop.gpResult .gpFoot{font-size:11px}
+}
 </style>
 
 </head>
 <body data-state="loading">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+ <symbol id="checkers" viewBox="0 0 24 24"><path d="M4 21V4m0 .5c5-5 11 4 16-.5v11c-5 4.5-11-4.5-16 .5" stroke-width="1.76"/><path fill="currentColor" stroke="none" d="M4 5c1.6-1.75 3.5-1.81 5-1.15V9c-2-.5-3.3-.4-5 .95zM9 9l6 1.68v5.2L9 14.2zm6 1.68V5.4c2.2.5 3.8-.06 5-1.3v5.4c-1.15 1.2-2.8 1.68-5 1.18Z"/></symbol>
+ <symbol id="rivals" viewBox="0 0 24 24"><path d="M1 19h22M3 18v-6h6v6M9 18V6h6v12m0 0V9h6v9M12 2v1"/></symbol>
  <symbol id="logo" viewBox="0 0 61 35"><path stroke="none" fill="currentColor" d="M0 33 16 2h6L6 33zm10 0L26 2h8L18 33zm12 0L38 2h18l5 7-6 11-7 3 6 10H42l-7-14 2-4h10l2-4h-6L32 33Z"/></symbol>
  <symbol id="volume" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16.5 9a4.5 4.5 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></symbol>
  <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
@@ -552,6 +771,7 @@ kbd{font:650 .99em/1 Inter,Arial,sans-serif;min-width:2em;height:2.02em;padding:
  <div id="orbitArea" title="Drag to rotate the vehicle" aria-label="Drag to rotate the vehicle" role="img"></div>
  <header class="garageHead">
   <div class="brand"><svg viewBox="0 0 61 35"><use href="#logo"/></svg><b>REDLINE</b><i></i><button id="chooseMap" aria-haspopup="dialog" title="Choose map (B)"><svg><use href="#mapicon"/></svg><span class="mapCaption">Map</span><span id="mapName">Pacific Coast</span><svg><use href="#down"/></svg></button></div>
+  <button id="goCircuit" title="Set up a circuit race (J)" aria-label="Circuit race" aria-haspopup="dialog"><svg><use href="#checkers"/></svg><span>Circuit race</span></button>
   <div class="tools">
    <button id="controls" class="icon textIcon" data-action="controls"><svg><use href="#keys"/></svg><span>Controls</span></button>
    <button id="sound" class="icon" data-action="sound" title="Sound on (M)" aria-label="Mute sound"><svg><use href="#volume"/></svg></button>
@@ -575,6 +795,10 @@ kbd{font:650 .99em/1 Inter,Arial,sans-serif;min-width:2em;height:2.02em;padding:
    <div id="edition">Stable Ronaldo</div>
    <div class="specs"><span id="power"></span><i></i><span id="engine"></span><i></i><span id="box"></span></div>
   </div>
+  <div id="traits" hidden>
+    <div class="traitHeading"><svg><use href="#checkers"/></svg><strong id="gpStrength"></strong><span id="gpTip"></span></div>
+    <div id="ratings"></div>
+  </div>
   <div id="swatches"><div id="colors" role="group" aria-label="Paint color"></div><span id="paintName"></span></div>
  </section>
  <div class="rotateTip"><svg viewBox="0 0 32 24"><use href="#orbit"/></svg>Drag to rotate</div>
@@ -584,11 +808,21 @@ kbd{font:650 .99em/1 Inter,Arial,sans-serif;min-width:2em;height:2.02em;padding:
    <div class="option"><button id="chooseTraffic" aria-haspopup="dialog"><svg><use href="#traffic"/></svg><div><small id="trafficTag">Traffic · 100%</small><b id="trafficName">Mega Swarms</b></div><svg class="selectArrow"><use href="#down"/></svg></button></div>
    <div class="option"><button id="chooseLight" title="Time of day (L)" aria-haspopup="listbox" aria-expanded="false"><svg><use href="#sunset"/></svg><div><small>Time of day</small><b id="lightName">Sunset</b></div><svg class="selectArrow"><use href="#down"/></svg></button></div>
   </div>
-  <button id="drive" class="primary"><div class="driveLabel">Drive <svg viewBox="0 0 34 24"><use href="#go"/></svg></div><span class="enterKey">Enter <svg><use href="#enter"/></svg></span></button>
+  <button id="drive" class="primary"><div class="driveLabel"><span id="driveText">Drive</span> <svg viewBox="0 0 34 24"><use href="#go"/></svg></div><span class="enterKey">Enter <svg><use href="#enter"/></svg></span></button>
  </section>
 </main>
 <div id="hud" class="layer" hidden>
  <div class="hudTop">
+  <section id="gpClock" aria-label="Race timing" hidden>
+   <div id="gpTop">
+    <div><small>Position</small><b id="gpRank">6</b><i id="gpTotal">/ 8</i></div>
+    <div><small>Lap</small><b id="gpLap">1</b><i id="gpLaps">/ 3</i></div>
+   </div>
+   <div id="gpSectors" data-current="1"><i></i><i></i><i></i></div>
+   <div class="gpTimes"><span>Lap</span><b id="gpTime">0:00.000</b></div>
+   <div class="gpTimes"><span>Best</span><b id="gpPB">—</b></div>
+   <div id="gpStandings"></div>
+  </section>
   <div id="points"><small>Score</small><div><b id="score">0</b><strong id="multi">×1.0</strong></div><i><em id="chain"></em></i></div>
   <div id="escapeInfo" hidden>
    <div class="heatLevel"><svg><use href="#siren"/></svg><span>Police Chase</span><div id="heat" data-level="1"><i></i><i></i><i></i></div></div>
@@ -608,9 +842,15 @@ kbd{font:650 .99em/1 Inter,Arial,sans-serif;min-width:2em;height:2.02em;padding:
    <button class="icon" data-action="pause" title="Pause (Esc)" aria-label="Pause"><svg><use href="#pause"/></svg></button>
   </div>
  </div>
+ <div id="gpSignal" hidden>
+  <div id="gpCountdown"><i></i><i></i><i></i><i></i><i></i></div>
+  <b id="gpLaunch" role="status">Hold gas for lights out</b>
+ </div>
+ <div id="gpCue" hidden><svg viewBox="0 0 30 28"><path d="M5 25v-9q0-6 6-6h14m-7-7 7 7-7 7"/></svg><b id="gpAction"></b><span id="gpTarget"></span></div>
+ <div id="gpSplit" hidden><span id="gpSplitLap"></span><b id="gpDelta"></b></div>
  <div id="feedback" aria-live="polite"></div>
  <div id="bestToast"></div>
- <div id="steerHint"><span><kbd>↑</kbd> Gas</span><span><kbd>←</kbd><kbd>→</kbd> Steer</span><span><kbd>↓</kbd> Brake</span><span><kbd>C</kbd> Camera</span><span><kbd>T</kbd> Traffic</span></div>
+ <div id="steerHint"><span><kbd>↑</kbd> Gas</span><span><kbd>←</kbd><kbd>→</kbd> Steer</span><span><kbd>↓</kbd> Brake</span><span><kbd>C</kbd> Camera</span><span><kbd>T</kbd> <span id="hintAction">Traffic</span></span></div>
  <aside id="radarWrap"><canvas id="radar" width="312" height="278" aria-label="Nearby traffic"></canvas>
   <div id="roadInfo"><svg><use href="#pin"/></svg><span id="district"></span><i></i><span id="mi"></span></div>
  </aside>
@@ -629,5 +869,5 @@ kbd{font:650 .99em/1 Inter,Arial,sans-serif;min-width:2em;height:2.02em;padding:
  <div id="pop" role="dialog" aria-modal="true" aria-labelledby="popTitle"></div>
 </section>
 <div id="takeoff" hidden><i></i></div>
-<script defer src="./redline.0c2dda806845.js"></script>
+<script defer src="./redline.3a7e27e4a277.js"></script>
 </body></html>
